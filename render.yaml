@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: pdf2cbt-generator
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: MAX_FILE_MB
+        value: "25"
+      - key: MAX_CONCURRENT_JOBS
+        value: "1"
